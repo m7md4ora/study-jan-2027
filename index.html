@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4c5c">
+<title>متابعة مذاكرة يناير</title>
+<style>
+:root{--bg:#f4f7f8;--card:#fff;--ink:#14282e;--mut:#5d7279;--pri:#0f4c5c;--acc:#e36414;--ok:#2a9d6f;--line:#dfe7ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--pri);color:#fff;padding:22px 14px 18px}
+header .in{max-width:760px;margin:0 auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{opacity:.85;font-size:.9rem}
+.hero{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:1.5rem;line-height:1.2}
+.stat span{font-size:.78rem;opacity:.9}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#7ee0b0;width:0;transition:width .3s}
+nav{display:flex;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin:0 -14px;padding:0 14px}
+nav button{flex:1;padding:13px 6px;border:0;background:none;font:inherit;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--pri);border-color:var(--acc)}
+section{display:none;padding-top:14px}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:start;color:inherit}
+.ch .nm{flex:1;font-weight:700}
+.ch .dt{font-size:.78rem;color:var(--mut);font-weight:400;display:block}
+.pill{font-size:.78rem;background:#e8f1f3;color:var(--pri);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.pill.done{background:#dff3ea;color:#1c7a53}
+.mini{height:4px;background:var(--line)}.mini i{display:block;height:100%;background:var(--ok);width:0}
+.body{display:none;border-top:1px solid var(--line)}.card.open .body{display:block}
+label.it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+label.it:last-child{border-bottom:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid #9db0b6;border-radius:50%;margin:2px 0 0;background:#fff;cursor:pointer;position:relative}
+input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+input[type=checkbox]:checked::after{content:"";position:absolute;inset:4px 6px 6px 6px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tx b{display:block;font-weight:600}.tx small{color:var(--mut)}
+label.it:has(input:checked) .tx{opacity:.5;text-decoration:line-through}
+.ex{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .n{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ex .l{flex:1}.ex .l small{display:block;color:var(--mut)}
+.ex .d{font-size:.82rem;color:var(--acc);font-weight:700;white-space:nowrap}
+.ex.past{opacity:.45}
+h2{font-size:1.05rem;margin:18px 2px 8px}
+.wk{margin:20px 2px 8px;font-weight:700;color:var(--pri)}.wk small{display:block;font-weight:400;color:var(--mut)}
+.day{border-inline-start:4px solid transparent}
+.day.today{border-inline-start-color:var(--acc);box-shadow:0 0 0 2px rgba(227,100,20,.15)}
+.day.examday{background:#fff6ee}
+.dh{padding:10px 14px 2px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.dh span{font-weight:400;font-size:.78rem;color:var(--acc)}
+.note{padding:0 14px 8px;font-size:.8rem;color:var(--mut)}
+.foot{margin-top:22px;font-size:.8rem;color:var(--mut);text-align:center}
+.foot button{font:inherit;color:var(--mut);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin-top:8px}
+.tip{background:#fff6ee;border:1px solid #f5d9bd;border-radius:12px;padding:10px 14px;font-size:.88rem;margin-bottom:12px}
+@media(min-width:700px){h1{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>متابعة مذاكرة امتحانات يناير</h1>
+<div class="sub" id="sub"></div>
+<div class="hero">
+<div class="stat"><b id="days">-</b><span id="dl">يوم لأقرب امتحان</span></div>
+<div class="stat"><b id="pct">0%</b><span>من المحاور خلصت</span></div>
+</div>
+<div class="bar"><i id="pbar"></i></div>
+</div></header>
+<div class="wrap">
+<nav><button class="on" data-t="a">المتابعة</button><button data-t="b">الخطة اليومية</button></nav>
+<section id="a" class="on">
+<div class="tip">قبل أي امتحان: بطاقة رقم الجلوس معاك، ووصّل 1:15 الظهر. الامتحان الساعة 2 في مبنى الفلك مدرج 101.</div>
+<h2>مواعيد الامتحانات</h2>
+<div class="card" id="exams"></div>
+<h2>المحاور</h2>
+<div id="subs"></div>
+</section>
+<section id="b"><div id="plan"></div></section>
+<div class="foot">العلامات بتتحفظ على الجهاز ده بس.<br><button id="reset">مسح كل العلامات</button></div>
+</div>
+<script>
+const D={"subs": [{"id": "animal", "name": "حيوان عام", "exam": "2026-12-27", "units": [{"t": "مقدمة علم الحيوان والتصنيف", "d": "خصائص الحياة + قواعد التبويب والتسمية الثنائية"}, {"t": "البروتوزوا (الأوليات)", "d": "الأميبا، الهدبيات، السوطيات، البوغيات + دورة حياة البلازموديوم"}, {"t": "الإسفنجيات واللاسعات", "d": "الخلايا المميزة + الهيكل + التعاقب بين الأجيال"}, {"t": "الديدان", "d": "مفلطحة وأسطوانية وحلقية: التغذية والإخراج والتكاثر"}, {"t": "الرخويات", "d": "الرخويات البطيئة الحركة + الجهاز الدوري المفتوح والمغلق"}, {"t": "المفصليات", "d": "الزوائد المفصلية + الهيكل الخارجي + الحشرات"}, {"t": "شوكيات الجلد والحبليات", "d": "الجهاز الوعائي المائي + خصائص الحبليات"}, {"t": "الأنسجة الحيوانية", "d": "طائي، ضام، عضلي، عصبي — الشكل والوظيفة"}, {"t": "التغذية والهضم", "d": "أنواع الهضم والأجهزة في كل شعبة"}, {"t": "التنفس والإخراج", "d": "الخياشيم والرئات + أعضاء الإخراج"}, {"t": "التكاثر والنمو", "d": "اللاجنسي والجنسي + النمو والتمايز"}]}, {"id": "aqeeda", "name": "عقيدة وأخلاق", "exam": "2026-12-30", "units": [{"t": "الإيمان بالله", "d": "الأدلة على الوجود + أسماء الله وصفاته"}, {"t": "الملائكة والكتب والرسل", "d": "خصائص كل ركن وما يجب الإيمان به فيه"}, {"t": "اليوم الآخر والقدر", "d": "العلامات + الحساب + مراتب القدر"}, {"t": "الصدق والأمانة والرحمة", "d": "الأدلة والآثار العملية في اليوم"}, {"t": "آداب التعامل وبر الوالدين", "d": "الآداب مع الناس والأهل"}, {"t": "مراجعة وأسئلة", "d": "20 سؤال + نماذج"}]}, {"id": "terms", "name": "مصطلحات علمية", "exam": "2027-01-03", "units": [{"t": "السوابق اللاتينية", "d": "أكثر 20 سابقة + مثال لكل واحدة"}, {"t": "اللواحق الطبية", "d": "‑itis، ‑emia، ‑ectomy، ‑logy…"}, {"t": "الجذور اليونانية للأعضاء", "d": "أسماء الأعضاء وجذورها"}, {"t": "مصطلحات التشريح والدم", "d": "الاتجاهات والخطط + مكونات الدم"}, {"t": "مصطلحات الكيمياء والتحاليل", "d": "أسماء التحاليل والمصطلحات اليومية"}]}, {"id": "physics", "name": "فيزياء 1", "exam": "2027-01-06", "units": [{"t": "القياس والوحدات", "d": "الوحدات الأساسية + تحليل الأبعاد + الأخطاء"}, {"t": "الحركة في بعد واحد", "d": "السرعة والتسارع ومعادلات الحركة والرسم البياني"}, {"t": "قوانين نيوتن", "d": "القوانين الثلاثة + الاحتكاك + البكر"}, {"t": "الشغل والطاقة والقدرة", "d": "الطاقة الحركية والكامنة + حفظ الطاقة"}, {"t": "الزخم والتصادمات", "d": "حفظ الزخم + المرن وغير المرن"}, {"t": "مراجعة ومسائل", "d": "20 مسألة محلولة + نموذج"}]}, {"id": "computer", "name": "حاسب آلي", "exam": "2027-01-10", "units": [{"t": "أساسيات الحاسب", "d": "المكونات المادية والبرمجية + وحدات القياس"}, {"t": "نظام التشغيل والملفات", "d": "Windows + إدارة الملفات والمجلدات"}, {"t": "Word", "d": "التنسيق والجداول والمراجع"}, {"t": "Excel", "d": "الجداول والدوال والرسوم"}, {"t": "PowerPoint والإنترنت", "d": "العروض + المتصفح والبريد"}]}, {"id": "chem", "name": "كيمياء 1", "exam": "2027-01-13", "units": [{"t": "التركيب الذري", "d": "العدد الذري والكتلي + التوزيع الإلكتروني"}, {"t": "الجدول الدوري والدورية", "d": "المجموعات والدورات + خواص دورية"}, {"t": "الروابط الكيميائية", "d": "أيونية وتساهمية وفلزية + الرابطة الهيدروجينية"}, {"t": "المول والحسابات", "d": "المول والكتلة المولية + المعادلات الموزونة"}, {"t": "المحاليل والتركيزات", "d": "M وN و% + التخفيف"}, {"t": "الاتزان والأحماض والقواعد", "d": "قاعدة لوشاتلييه + pH"}]}, {"id": "math", "name": "رياضيات 1", "exam": "2027-01-17", "units": [{"t": "المجموعات", "d": "العمليات + فترات + قوانين دي مورجان"}, {"t": "الأعداد المركبة", "d": "الصورة الجبرية والقطبية + العمليات"}, {"t": "المصفوفات والمحددات", "d": "الجمع والضرب + المحدد والمصفوفة المعكوسة"}, {"t": "النهايات والاتصال", "d": "حساب النهايات + حالات عدم التعيين"}, {"t": "التفاضل", "d": "القواعد + التطبيقات (القيم العظمى والصغرى)"}, {"t": "التكامل (مقدمة)", "d": "التكامل غير المحدود + المساحات"}]}], "exams": [{"date": "2026-12-27", "day": "الأحد", "name": "حيوان عام"}, {"date": "2026-12-30", "day": "الأربعاء", "name": "عقيدة وأخلاق"}, {"date": "2027-01-03", "day": "الأحد", "name": "مصطلحات علمية"}, {"date": "2027-01-06", "day": "الأربعاء", "name": "فيزياء 1"}, {"date": "2027-01-10", "day": "الأحد", "name": "حاسب آلي"}, {"date": "2027-01-13", "day": "الأربعاء", "name": "كيمياء 1"}, {"date": "2027-01-17", "day": "الأحد", "name": "رياضيات 1"}], "days": [{"date": "2026-12-01", "day": "الثلاثاء", "week": 0, "exam": false, "tasks": [{"s": "حيوان عام", "t": "مقدمة علم الحيوان + قواعد التصنيف (التبويب)", "m": 120}], "note": ""}, {"date": "2026-12-02", "day": "الأربعاء", "week": 0, "exam": false, "tasks": [{"s": "حيوان عام", "t": "البروتوزوا (الأوليات): الشكل والحركة والتغذية", "m": 120}, {"s": "مصطلحات علمية", "t": "جرعة 1: السوابق اللاتينية (أكثر 20 سابقة)", "m": 20}], "note": ""}, {"date": "2026-12-03", "day": "الخميس", "week": 0, "exam": false, "tasks": [{"s": "حيوان عام", "t": "الإسفنجيات والجوفمعويات (اللاسعات)", "m": 90}], "note": ""}, {"date": "2026-12-04", "day": "الجمعة", "week": 0, "exam": false, "tasks": [{"s": "حيوان عام", "t": "الديدان: المفلطحة والأسطوانية والحلقية", "m": 90}], "note": ""}, {"date": "2026-12-05", "day": "السبت", "week": 0, "exam": false, "tasks": [{"s": "حيوان عام", "t": "الرخويات", "m": 90}, {"s": "رياضيات 1", "t": "حصة 1: المجموعات والعمليات عليها", "m": 45}], "note": ""}, {"date": "2026-12-06", "day": "الأحد", "week": 0, "exam": false, "tasks": [{"s": "حيوان عام", "t": "المفصليات", "m": 120}, {"s": "مصطلحات علمية", "t": "جرعة 2: اللواحق (‑itis، ‑emia، ‑ectomy…)", "m": 20}], "note": ""}, {"date": "2026-12-07", "day": "الاثنين", "week": 1, "exam": false, "tasks": [{"s": "حيوان عام", "t": "شوكيات الجلد + مقدمة الحبليات", "m": 90}], "note": ""}, {"date": "2026-12-08", "day": "الثلاثاء", "week": 1, "exam": false, "tasks": [{"s": "حيوان عام", "t": "الأنسجة الحيوانية الأربعة", "m": 90}], "note": ""}, {"date": "2026-12-09", "day": "الأربعاء", "week": 1, "exam": false, "tasks": [{"s": "حيوان عام", "t": "التغذية والهضم", "m": 120}, {"s": "مصطلحات علمية", "t": "جرعة 3: الجذور اليونانية للأعضاء", "m": 20}], "note": ""}, {"date": "2026-12-10", "day": "الخميس", "week": 1, "exam": false, "tasks": [{"s": "حيوان عام", "t": "مراجعة 1: 25 سؤال على اللي خلص", "m": 90}], "note": ""}, {"date": "2026-12-11", "day": "الجمعة", "week": 1, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "الإيمان بالله: الأدلة وأسماء الله وصفاته", "m": 90}], "note": ""}, {"date": "2026-12-12", "day": "السبت", "week": 1, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "الملائكة والكتب والرسل", "m": 90}, {"s": "رياضيات 1", "t": "حصة 2: الأعداد المركبة", "m": 45}], "note": ""}, {"date": "2026-12-13", "day": "الأحد", "week": 1, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "اليوم الآخر والقدر", "m": 120}, {"s": "مصطلحات علمية", "t": "جرعة 4: مصطلحات التشريح والدم", "m": 20}], "note": ""}, {"date": "2026-12-14", "day": "الاثنين", "week": 2, "exam": false, "tasks": [{"s": "حيوان عام", "t": "التنفس والإخراج", "m": 90}], "note": ""}, {"date": "2026-12-15", "day": "الثلاثاء", "week": 2, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "الأخلاق: الصدق والأمانة والرحمة", "m": 90}], "note": ""}, {"date": "2026-12-16", "day": "الأربعاء", "week": 2, "exam": false, "tasks": [{"s": "حيوان عام", "t": "التكاثر والنمو", "m": 120}, {"s": "مصطلحات علمية", "t": "جرعة 5: مصطلحات الكيمياء والتحاليل", "m": 20}], "note": ""}, {"date": "2026-12-17", "day": "الخميس", "week": 2, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "الأخلاق: آداب التعامل وبر الوالدين", "m": 90}], "note": ""}, {"date": "2026-12-18", "day": "الجمعة", "week": 2, "exam": false, "tasks": [{"s": "حيوان عام", "t": "مراجعة 2: ارسم خريطة تصنيف كاملة من دماغك", "m": 90}], "note": ""}, {"date": "2026-12-19", "day": "السبت", "week": 2, "exam": false, "tasks": [{"s": "حيوان عام", "t": "نماذج أسئلة سنوات سابقة + تصحيح", "m": 90}, {"s": "رياضيات 1", "t": "حصة 3: المصفوفات والمحددات", "m": 45}], "note": ""}, {"date": "2026-12-20", "day": "الأحد", "week": 2, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "مراجعة + 20 سؤال", "m": 120}, {"s": "كيمياء 1", "t": "التركيب الذري والتوزيع الإلكتروني", "m": 60}], "note": ""}, {"date": "2026-12-21", "day": "الاثنين", "week": 3, "exam": false, "tasks": [{"s": "كيمياء 1", "t": "الجدول الدوري والدورية", "m": 90}], "note": ""}, {"date": "2026-12-22", "day": "الثلاثاء", "week": 3, "exam": false, "tasks": [{"s": "حيوان عام", "t": "مراجعة 3: الأخطاء اللي وقعت فيها", "m": 90}], "note": ""}, {"date": "2026-12-23", "day": "الأربعاء", "week": 3, "exam": false, "tasks": [{"s": "كيمياء 1", "t": "الروابط الكيميائية", "m": 120}, {"s": "عقيدة وأخلاق", "t": "نماذج أسئلة", "m": 60}], "note": ""}, {"date": "2026-12-24", "day": "الخميس", "week": 3, "exam": false, "tasks": [{"s": "حيوان عام", "t": "ضربة نهائية: نموذج امتحان كامل بالوقت", "m": 90}], "note": ""}, {"date": "2026-12-25", "day": "الجمعة", "week": 3, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "حفظ + أسئلة على اللي خلص", "m": 90}], "note": ""}, {"date": "2026-12-26", "day": "السبت", "week": 3, "exam": false, "tasks": [{"s": "حيوان عام", "t": "مراجعة خفيفة: الخرايط والأخطاء بس — ممنوع جديد", "m": 60}], "note": ""}, {"date": "2026-12-27", "day": "الأحد", "week": 3, "exam": true, "tasks": [{"s": "امتحان", "t": "حيوان عام — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": "مراجعة سريعة الصبح بس. وصل 1:15"}, {"date": "2026-12-28", "day": "الاثنين", "week": 4, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "ضربة نهائية: نموذج امتحان كامل", "m": 120}], "note": ""}, {"date": "2026-12-29", "day": "الثلاثاء", "week": 4, "exam": false, "tasks": [{"s": "عقيدة وأخلاق", "t": "مراجعة + حفظ النقاط اللي بتنسيها", "m": 90}], "note": ""}, {"date": "2026-12-30", "day": "الأربعاء", "week": 4, "exam": true, "tasks": [{"s": "امتحان", "t": "عقيدة وأخلاق — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": ""}, {"date": "2026-12-31", "day": "الخميس", "week": 4, "exam": false, "tasks": [{"s": "مصطلحات علمية", "t": "مراجعة كاملة: كل الكارتات", "m": 90}, {"s": "فيزياء 1", "t": "القياس والوحدات وتحليل الأبعاد", "m": 60}], "note": ""}, {"date": "2027-01-01", "day": "الجمعة", "week": 4, "exam": false, "tasks": [{"s": "مصطلحات علمية", "t": "تدريب: 40 مصطلح في 20 دقيقة", "m": 60}, {"s": "فيزياء 1", "t": "الحركة في بعد واحد", "m": 90}], "note": ""}, {"date": "2027-01-02", "day": "السبت", "week": 4, "exam": false, "tasks": [{"s": "فيزياء 1", "t": "قوانين نيوتن والتطبيقات", "m": 90}, {"s": "مصطلحات علمية", "t": "نماذج أسئلة", "m": 45}], "note": ""}, {"date": "2027-01-03", "day": "الأحد", "week": 4, "exam": true, "tasks": [{"s": "امتحان", "t": "مصطلحات علمية — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": ""}, {"date": "2027-01-04", "day": "الاثنين", "week": 5, "exam": false, "tasks": [{"s": "فيزياء 1", "t": "الشغل والطاقة والقدرة", "m": 120}], "note": ""}, {"date": "2027-01-05", "day": "الثلاثاء", "week": 5, "exam": false, "tasks": [{"s": "فيزياء 1", "t": "الزخم والتصادمات", "m": 90}, {"s": "فيزياء 1", "t": "مراجعة + 20 مسألة محلولة", "m": 60}], "note": ""}, {"date": "2027-01-06", "day": "الأربعاء", "week": 5, "exam": true, "tasks": [{"s": "امتحان", "t": "فيزياء 1 — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": ""}, {"date": "2027-01-07", "day": "الخميس", "week": 5, "exam": false, "tasks": [{"s": "حاسب آلي", "t": "أساسيات الحاسب + نظام التشغيل والملفات", "m": 90}, {"s": "كيمياء 1", "t": "المول والحسابات الكيميائية", "m": 60}], "note": ""}, {"date": "2027-01-08", "day": "الجمعة", "week": 5, "exam": false, "tasks": [{"s": "حاسب آلي", "t": "Word وExcel: العمليات والجداول والدوال", "m": 90}, {"s": "كيمياء 1", "t": "المحاليل والتركيزات (M، N، %)", "m": 90}], "note": ""}, {"date": "2027-01-09", "day": "السبت", "week": 5, "exam": false, "tasks": [{"s": "حاسب آلي", "t": "PowerPoint والإنترنت والبريد", "m": 90}, {"s": "حاسب آلي", "t": "نماذج أسئلة", "m": 45}], "note": ""}, {"date": "2027-01-10", "day": "الأحد", "week": 5, "exam": true, "tasks": [{"s": "امتحان", "t": "حاسب آلي — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": ""}, {"date": "2027-01-11", "day": "الاثنين", "week": 6, "exam": false, "tasks": [{"s": "كيمياء 1", "t": "الاتزان الكيميائي + الأحماض والقواعد", "m": 120}], "note": ""}, {"date": "2027-01-12", "day": "الثلاثاء", "week": 6, "exam": false, "tasks": [{"s": "كيمياء 1", "t": "مراجعة + نماذج ومسائل", "m": 120}], "note": ""}, {"date": "2027-01-13", "day": "الأربعاء", "week": 6, "exam": true, "tasks": [{"s": "امتحان", "t": "كيمياء 1 — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": ""}, {"date": "2027-01-14", "day": "الخميس", "week": 6, "exam": false, "tasks": [{"s": "رياضيات 1", "t": "النهايات والاتصال", "m": 120}], "note": ""}, {"date": "2027-01-15", "day": "الجمعة", "week": 6, "exam": false, "tasks": [{"s": "رياضيات 1", "t": "التفاضل وقواعده", "m": 120}], "note": ""}, {"date": "2027-01-16", "day": "السبت", "week": 6, "exam": false, "tasks": [{"s": "رياضيات 1", "t": "التكامل (مقدمة) + نماذج مسائل", "m": 90}, {"s": "رياضيات 1", "t": "مراجعة سريعة: قوانين في ورقة واحدة", "m": 60}], "note": ""}, {"date": "2027-01-17", "day": "الأحد", "week": 6, "exam": true, "tasks": [{"s": "امتحان", "t": "رياضيات 1 — 2 م، مبنى الفلك، مدرج 101", "m": 45}], "note": "آخر ميعاد للاعتذارات النهاردة"}], "weeks": [{"n": "الأسبوع 1", "span": "1 – 6 ديسمبر", "goal": "أساس حيوان عام + أول جرعة مصطلحات + أول حصة رياضيات"}, {"n": "الأسبوع 2", "span": "7 – 13 ديسمبر", "goal": "نكمّل حيوان عام وندخل الأنسجة + نبدأ عقيدة"}, {"n": "الأسبوع 3", "span": "14 – 20 ديسمبر", "goal": "نقفل حيوان عام ونبدأ كيمياء"}, {"n": "الأسبوع 4", "span": "21 – 27 ديسمبر", "goal": "مراجعة نهائية + امتحان حيوان عام"}, {"n": "الأسبوع 5", "span": "28 ديسمبر – 3 يناير", "goal": "عقيدة ثم مصطلحات"}, {"n": "الأسبوع 6", "span": "4 – 10 يناير", "goal": "فيزياء ثم حاسب آلي"}, {"n": "الأسبوع 7", "span": "11 – 17 يناير", "goal": "كيمياء ثم رياضيات"}]};
+const KEY="jan27-study-v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const tz=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"});
+const today=tz.format(new Date());
+const dd=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)};
+const diff=s=>Math.round((dd(s)-dd(today))/864e5);
+const md=s=>{const p=s.split("-");return+p[2]+"/"+ +p[1]};
+const mm=m=>m>=60?(m%60?Math.floor(m/60)+" ساعة ونص":(m/60==1?"ساعة":m/60==2?"ساعتين":m/60+" ساعات")):m+" دقيقة";
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chk(key,html){const l=el("label","it");const i=document.createElement("input");i.type="checkbox";i.checked=!!S[key];i.onchange=()=>{S[key]=i.checked?1:0;save();refresh()};l.append(i,el("div","tx",html));return l}
+// exams
+const next=D.exams.find(e=>diff(e.date)>=0);
+D.exams.forEach((e,i)=>{const d=diff(e.date);const r=el("div","ex"+(d<0?" past":""),`<div class="n">${i+1}</div><div class="l"><b>${esc(e.name)}</b><small>${esc(e.day)} ${md(e.date)} · 2 الظهر</small></div><div class="d">${d<0?"خلص":d==0?"النهاردة":d==1?"بكرة":"بعد "+d+" يوم"}</div>`);$("exams").append(r)});
+$("sub").textContent=next?`أقرب امتحان: ${next.name} يوم ${next.day} ${md(next.date)}`:"الامتحانات خلصت";
+$("days").textContent=next?diff(next.date):"✓";
+// subjects
+const cards={};
+D.subs.forEach(s=>{const c=el("div","card");const h=el("button","ch",`<span class="nm">${esc(s.name)}<span class="dt">امتحان ${md(s.exam)}</span></span><span class="pill"></span>`);const b=el("div","body");s.units.forEach((u,j)=>b.append(chk(s.id+"-"+j,`<b>${esc(u.t)}</b><small>${esc(u.d)}</small>`)));const m=el("div","mini",'<i></i>');h.onclick=()=>c.classList.toggle("open");c.append(h,m,b);$("subs").append(c);cards[s.id]=c});
+// plan
+const pl=$("plan");let lastW=-1;
+D.days.forEach(d=>{if(d.week!==lastW){lastW=d.week;const w=D.weeks[d.week];pl.append(el("div","wk",`${esc(w.n)}<small><bdi>${esc(w.span)}</bdi>: ${esc(w.goal)}</small>`))}
+const c=el("div","card day"+(d.date===today?" today":"")+(d.exam?" examday":""));c.id="d-"+d.date;
+c.append(el("div","dh",`<div>${esc(d.day)} ${md(d.date)}</div>${d.date===today?"<span>النهاردة</span>":d.exam?"<span>يوم امتحان</span>":""}`));
+d.tasks.forEach((t,k)=>{const h=t.s==="امتحان"?`<b>${esc(t.t)}</b>`:`<b>${esc(t.s)}</b><small>${esc(t.t)} · ${mm(t.m)}</small>`;c.append(chk("p-"+d.date+"-"+k,h))});
+if(d.note)c.append(el("div","note",esc(d.note)));pl.append(c)});
+function refresh(){let tot=0,dn=0;D.subs.forEach(s=>{let k=0;s.units.forEach((u,j)=>{if(S[s.id+"-"+j])k++});tot+=s.units.length;dn+=k;const c=cards[s.id];const p=c.querySelector(".pill");p.textContent=k+" من "+s.units.length;p.className="pill"+(k==s.units.length?" done":"");c.querySelector(".mini i").style.width=(100*k/s.units.length)+"%"});
+const pc=Math.round(100*dn/tot);$("pct").textContent=pc+"%";$("pbar").style.width=pc+"%"}
+refresh();
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on");if(b.dataset.t==="b"){const t=$("d-"+today);if(t)t.scrollIntoView({block:"center"})}window.scrollTo(0,0)});
+$("reset").onclick=()=>{if(confirm("تمسح كل العلامات؟")){S={};save();location.reload()}};
+</script>
+</body></html>
